@@ -134,7 +134,6 @@
 
   nixpkgs.config.allowUnfree = true; # For chrome
   environment.systemPackages = with pkgs; [
-    obs-studio
     sigrok-cli
     saleae-logic-2
     open_dp100
