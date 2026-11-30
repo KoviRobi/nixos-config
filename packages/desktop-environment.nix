@@ -33,8 +33,6 @@
       udiskie
       pinentry-gnome3
 
-      libreoffice
-
       # Offline net
       kiwix
       kiwix-tools
