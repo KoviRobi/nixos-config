@@ -10,8 +10,8 @@ stdenv.mkDerivation {
   version = "31.0.160.0_A13";
   src = requireFile {
     url = "https://www.dell.com/support/product-details/en-uk/product/inspiron-14-7441-laptop/drivers";
-    name = "Qualcomm-Adreno-X1-85-Graphics-Driver_3HD62_WINARM64_31.0.160.0_A13.EXE";
-    sha256 = "866a16460c46c27d45c1be92d3e7e3796c5c0a4e1e3f4e050f9cd1bf5b71ccde";
+    name = "Qualcomm-Adreno-X1-85-Graphics-Driver_JWYHC_WINARM64_31.0.170.0_A14.EXE";
+    sha256 = "cdbc63e88610396b4ff7ca1a6395fa09a28c9e115b9530c48951815a34720c8a";
   };
   nativeBuildInputs = [
     binwalk

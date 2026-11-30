@@ -10,8 +10,8 @@ stdenv.mkDerivation {
   version = "2.1.0.36_A18";
   src = requireFile {
     url = "https://www.dell.com/support/product-details/en-uk/product/inspiron-14-7441-laptop/drivers";
-    name = "Qualcomm-Chipset-Driver_Y9XHN_WINARM64_2.1.0.36_A18.EXE";
-    sha256 = "7a36e95c382b59710398f20f8679e2b25fcbf1b0efbdd3e23a8ad980f3d78a14";
+    name = "Qualcomm-Chipset-Driver_K8NGV_WINARM64_2.1.0.38_A20.EXE";
+    sha256 = "0975707b19ed3041bfb648ea92f21b600bfef1df7470eb7e4227d1a383f9a17c";
   };
   nativeBuildInputs = [
     binwalk

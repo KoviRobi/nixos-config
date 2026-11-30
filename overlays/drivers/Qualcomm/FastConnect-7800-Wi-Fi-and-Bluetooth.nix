@@ -10,8 +10,8 @@ stdenv.mkDerivation {
   version = "1.0.4610.7600_A13";
   src = requireFile {
     url = "https://www.dell.com/support/product-details/en-uk/product/inspiron-14-7441-laptop/drivers";
-    name = "Qualcomm-FastConnect-7800-Wi-Fi-and-Bluetooth-Driver_D68GC_WINARM64_1.0.4610.7600_A13.EXE";
-    sha256 = "702983640d6ea30cdb4b4a2fde616486050a76edd95a371b66a12ae56df0fe75";
+    name = "Qualcomm-FastConnect-7800-Wi-Fi-and-Bluetooth-Driver_4T9JF_WINARM64_1.0.4652.7700_A14.EXE";
+    sha256 = "6dc952147e1f6f3eee1264ec28c8d29488de4328091b7e66dd3ddbb9fc0b9307";
   };
   nativeBuildInputs = [
     binwalk

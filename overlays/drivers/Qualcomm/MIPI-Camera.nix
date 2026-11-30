@@ -10,8 +10,8 @@ stdenv.mkDerivation {
   version = "1.1.0.63_A13";
   src = requireFile {
     url = "https://www.dell.com/support/product-details/en-uk/product/inspiron-14-7441-laptop/drivers";
-    name = "Qualcomm-MIPI-Camera-Driver_1Y8F9_WINARM64_1.1.0.63_A13.EXE";
-    sha256 = "98a11d93b42a41a52aa51eac8d249ae2a34fa0955e861f24b5289028941ff732";
+    name = "Qualcomm-MIPI-Camera-Driver_1CT07_WINARM64_1.1.0.64_A14.EXE";
+    sha256 = "f83f00a495d86aab1944bca659a9f4deb962a2c1bc647957234cb8a159913dc0";
   };
   nativeBuildInputs = [
     binwalk
