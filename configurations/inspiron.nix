@@ -61,13 +61,21 @@
       ];
     }
   ];
-  environment.systemPackages = [
-    # For widevine
-    (pkgs.ungoogled-chromium.override { enableWideVine = true; })
-    (pkgs.writeShellScriptBin "rewin" "sudo bootctl set-oneshot auto-windows; reboot")
-    pkgs.rpiboot
-  ]
-  ++ (import ../packages/pc.nix args);
+
+  environment = {
+    sessionVariables = {
+      # Work around flickering with Sway explicit sync and the msm driver.
+      # https://github.com/swaywm/sway/issues/8755
+      WLR_RENDER_NO_EXPLICIT_SYNC = "1";
+    };
+    systemPackages = [
+      # For widevine
+      (pkgs.ungoogled-chromium.override { enableWideVine = true; })
+      (pkgs.writeShellScriptBin "rewin" "sudo bootctl set-oneshot auto-windows; reboot")
+      pkgs.rpiboot
+    ]
+    ++ (import ../packages/pc.nix args);
+  };
 
   hardware.firmware = [ pkgs.qcom-firmware-extract ];
 }
