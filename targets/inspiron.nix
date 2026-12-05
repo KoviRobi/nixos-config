@@ -48,6 +48,14 @@
       systemd.tpm2.enable = false;
     };
     kernelPackages = pkgs.linuxPackages_latest;
+    kernelPatches = [
+      {
+        # Avoid stale four-channel mappings when opening the stereo microphone.
+        # https://github.com/qualcomm-linux/kernel/issues/1142
+        name = "q6apm-reset-codec-dma-channel-map";
+        patch = ./patches/q6apm-reset-codec-dma-channel-map.patch;
+      }
+    ];
     kernelModules = [ ];
     kernelParams = [
       "clk_ignore_unused"

@@ -1,0 +1,24 @@
+Subject: [PATCH] ASoC: qcom: q6apm-lpass-dais: clear the codec DMA channel map
+
+The module configuration persists between streams. Clear unused channel
+mapping entries before setting the new default mapping, otherwise a stereo
+stream following a four-channel stream retains four active channels and
+the DSP rejects capture startup.
+
+Fixes: c663014e452d ("ASoC: qcom: audioreach: compute active channel maps from channel_map")
+Link: https://github.com/qualcomm-linux/kernel/issues/1142
+---
+ sound/soc/qcom/qdsp6/q6apm-lpass-dais.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/sound/soc/qcom/qdsp6/q6apm-lpass-dais.c b/sound/soc/qcom/qdsp6/q6apm-lpass-dais.c
+--- a/sound/soc/qcom/qdsp6/q6apm-lpass-dais.c
++++ b/sound/soc/qcom/qdsp6/q6apm-lpass-dais.c
+@@ -177,6 +177,7 @@ static int q6dma_hw_params(struct snd_pcm_substream *substream,
+ 	cfg->bit_width = params_width(params);
+ 	cfg->sample_rate = params_rate(params);
+ 	cfg->num_channels = channels;
++	memset(cfg->channel_map, 0, sizeof(cfg->channel_map));
+ 	audioreach_set_default_channel_mapping(cfg->channel_map, channels);
+ 
+ 	return 0;
