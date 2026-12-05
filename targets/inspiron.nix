@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   modulesPath,
@@ -48,21 +49,16 @@
       systemd.tpm2.enable = false;
     };
     kernelPackages = pkgs.linuxPackages_latest;
-    kernelPatches = [
-      {
-        # Avoid stale four-channel mappings when opening the stereo microphone.
-        # https://github.com/qualcomm-linux/kernel/issues/1142
-        name = "q6apm-reset-codec-dma-channel-map";
-        patch = ./patches/q6apm-reset-codec-dma-channel-map.patch;
-      }
-    ];
     kernelModules = [ ];
     kernelParams = [
       "clk_ignore_unused"
       "pd_ignore_unused"
       "boot.shell_on_fail"
     ];
-    extraModulePackages = [ ];
+    extraModulePackages = [
+      # Build only the microphone fix, retaining the cached, unmodified kernel.
+      (config.boot.kernelPackages.callPackage ./q6apm-lpass-dais.nix { })
+    ];
     loader = {
       efi.efiSysMountPoint = "/boot/efi/";
       systemd-boot.enable = true;
