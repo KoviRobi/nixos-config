@@ -119,7 +119,6 @@
 
   services = {
     gnome-keyring.enable = true;
-    syncthing.enable = true;
   };
 
   programs = {
