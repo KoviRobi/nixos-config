@@ -14,7 +14,6 @@
     (import ../modules/default-user.nix { })
     ../modules/ssh.nix
     ../modules/graphical.nix
-    ../modules/bluetooth.nix
   ];
 
   nixpkgs.config.allowUnfreePredicate =
@@ -70,33 +69,6 @@
       saleae-logic-2
       open_dp100
     ];
-
-    printing = {
-      enable = true;
-      drivers = [
-        pkgs.go-catprinter
-      ];
-      bindirCmds = ''
-        mkdir -p $out/lib/cups/backend
-        ln -sf ${pkgs.writeShellScript "smb-krb5" ''
-          export DEVICE_URI=smb://''${DEVICE_URI#smb_krb5://}
-          ${config.services.samba.package}/libexec/samba/smbspool_krb5_wrapper "$@"
-        ''} $out/lib/cups/backend/smb_krb5
-      '';
-    };
-
-    samba = {
-      settings = {
-        public = {
-          browseable = "yes";
-          comment = "Public samba share.";
-          "guest ok" = "yes";
-          path = "/srv/share";
-          "read only" = "yes";
-          "hosts allow" = "10.0.0.1/24 localhost";
-        };
-      };
-    };
   };
 
   virtualisation = {
@@ -141,27 +113,6 @@
     mcuxpresso
     (pkgs.writeShellScriptBin "resus" ''systemctl reboot --boot-loader-entry=opensuse.conf'')
   ];
-
-  services.jenkins = {
-    enable = true;
-    port = 8132;
-    extraGroups = [
-      "docker"
-    ];
-    packages = [
-      pkgs.stdenv
-      pkgs.docker
-      pkgs.git
-      pkgs.jdk
-      config.programs.ssh.package
-      pkgs.nix
-      pkgs.busybox
-      pkgs.cmake
-    ];
-    extraJavaOptions = [
-      "-Dorg.jenkinsci.plugins.durabletask.BourneShellScript.LAUNCH_DIAGNOSTICS=true"
-    ];
-  };
 
   networking.firewall.interfaces = {
     private-bridge.allowedUDPPorts = [
