@@ -12,7 +12,6 @@
     packages =
       with pkgs;
       [
-        zoxide
         (pkgs.stdenv.mkDerivation {
           name = "e-wrapper";
           version = "0.2";
@@ -327,6 +326,7 @@
       '';
     };
 
+    zoxide.enable = true;
     zsh = {
       enable = true;
       # Disable prezto fortune
@@ -435,8 +435,6 @@
           # previous command
           add-zsh-hook precmd  _semprompt_cmd_end
           add-zsh-hook precmd =osc7
-
-          eval "$(${pkgs.zoxide}/bin/zoxide init zsh | ${pkgs.gnused}/bin/sed -e 's|\\command zoxide|\\command ${pkgs.zoxide}/bin/zoxide|g' -e '/compdef/d')"
 
           if [ -e "$HOME/.zshrc.local" ]; then
             source "$HOME/.zshrc.local"
