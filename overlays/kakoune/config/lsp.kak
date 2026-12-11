@@ -53,7 +53,7 @@ provide-module lsp %{
   hook global BufSetOption filetype=cmake %{
     set-option -add buffer lsp_servers %{
       [neocmakelsp]
-      root_globs = ["CMakePresets.json", "CMakeLists.txt", ".git", ".hg"]
+      root_globs = [".neocmake.toml", ".git", ".hg"]
       args = ["stdio"]
     }
   }
