@@ -80,8 +80,8 @@ provide-module lsp %{
       # configs before, and add vale after
       lsp-if-no-servers trigger-user-hook "LSPDefaultConfig=%opt{filetype}"
       set-option -add buffer lsp_servers %{
-          [vale-ls]
-          root_globs = [".vale.ini"]
+      [vale-ls]
+      root_globs = [".vale.ini"]
       }
   }
 }
