@@ -343,6 +343,7 @@
       prezto = {
         enable = true;
         autosuggestions.color = "fg=yellow";
+        syntaxHighlighting.styles.comment = "fg=8";
         utility.safeOps = false;
         pmodules = [
           "environment"
